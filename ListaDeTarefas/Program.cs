@@ -1,4 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("ListaDeTarefasContext") ?? throw new InvalidOperationException("Connection string 'ListaDeTarefasContext' not found.");
+
+builder.Services.AddDbContext<ListaDeTarefasContext>(options => options.UseSqlServer(connectionString));
 
 // Add services to the container.
 
@@ -19,5 +23,7 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapTarefaEndpoints();
 
 app.Run();

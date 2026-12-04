@@ -1,3 +1,3 @@
 <Solution>
-  <Project Path="ListaDeTarefas/ListaDeTarefas.csproj" />
+  <Project Path="ListaDeTarefas/ListaDeTarefas.API.csproj" />
 </Solution>
