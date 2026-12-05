@@ -29,7 +29,6 @@ public static class TarefasExtensions
             var affected = await db.Tarefa
                 .Where(model => model.Id == id)
                 .ExecuteUpdateAsync(setters => setters
-                .SetProperty(m => m.Id, tarefa.Id)
                 .SetProperty(m => m.Titulo, tarefa.Titulo)
                 .SetProperty(m => m.Prazo, tarefa.Prazo)
                 .SetProperty(m => m.Concluido, tarefa.Concluido)
